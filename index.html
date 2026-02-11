@@ -1,0 +1,74 @@
+export default {
+  async fetch(request, env, ctx) {
+    const html = `
+    <!DOCTYPE html>
+    <html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ShortsCreatorNEWS36 | クリエイターのための最新ニュース</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            body { background-color: #0f172a; color: #f8fafc; }
+            .news-card:hover { transform: translateY(-2px); transition: 0.2s; }
+        </style>
+    </head>
+    <body>
+        <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-black tracking-tighter text-red-500">SCN<span class="text-white">36</span></h1>
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#" class="hover:text-red-500">YouTube</a>
+                    <a href="#" class="hover:text-red-500">TikTok</a>
+                    <a href="#" class="hover:text-red-500">機材レビュー</a>
+                    <a href="#" class="hover:text-red-500">アルゴリズム</a>
+                </nav>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full text-xs font-bold">購読する</button>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8">
+            <div class="mb-12">
+                <div class="inline-block bg-red-600 text-white px-3 py-1 text-xs font-bold mb-4">BREAKING</div>
+                <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">YouTubeショートの収益化率が大幅改善。クリエイターへの還元率が新フェーズへ。</h2>
+                <div class="h-64 md:h-96 bg-slate-800 rounded-2xl overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover opacity-80" alt="Main News">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="news-card">
+                    <div class="aspect-video bg-slate-800 rounded-lg mb-3"></div>
+                    <span class="text-red-500 text-xs font-bold uppercase">Algorithm</span>
+                    <h3 class="text-xl font-bold mt-2">2026年版：TikTokでバズるための最初の3秒間の作り方</h3>
+                    <p class="text-slate-400 text-sm mt-2">視聴維持率を劇的に向上させる編集テクニックを公開。</p>
+                </article>
+
+                <article class="news-card">
+                    <div class="aspect-video bg-slate-800 rounded-lg mb-3"></div>
+                    <span class="text-red-500 text-xs font-bold uppercase">Gear</span>
+                    <h3 class="text-xl font-bold mt-2">最新iPhone17 Proでのショート動画撮影ガイド</h3>
+                    <p class="text-slate-400 text-sm mt-2">プロ級の映像をスマホ一台で完結させる設定とは。</p>
+                </article>
+
+                <article class="news-card">
+                    <div class="aspect-video bg-slate-800 rounded-lg mb-3"></div>
+                    <span class="text-red-500 text-xs font-bold uppercase">Interview</span>
+                    <h3 class="text-xl font-bold mt-2">登録者100万人突破の秘密：毎日投稿を支えるAIツール</h3>
+                    <p class="text-slate-400 text-sm mt-2">制作時間を半分に削る最新ワークフローを紹介。</p>
+                </article>
+            </div>
+        </main>
+
+        <footer class="border-t border-slate-800 mt-20 py-10 text-center text-slate-500 text-sm">
+            <p>&copy; 2026 ShortsCreatorNEWS36. All rights reserved.</p>
+        </footer>
+    </body>
+    </html>
+    `;
+
+    return new Response(html, {
+      headers: { 'content-type': 'text/html;charset=UTF-8' },
+    });
+  }
+};
